@@ -194,6 +194,22 @@ button.secondary{background:rgba(255,255,255,.12)}
 }
 
 .exam-mode .training-only{display:none}
+
+.howto{
+  margin-top:10px;
+  padding:10px 14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:rgba(0,0,0,.28);
+  color:var(--text);
+  font-size:14px;
+  line-height:1.45;
+}
+.howto h2{margin:0 0 4px;font-size:15px}
+.howto ol{margin:0;padding-left:22px}
+.howto li{margin:2px 0}
+.howto p{margin:6px 0 0}
+.toggle:focus-visible{outline:3px solid #ffd36a;outline-offset:2px}
 </style>
 <script src="sim-common.js"></script>
 <script>SimHub.bar("Mobile Device Troubleshooting", "index.html");</script>
@@ -209,6 +225,17 @@ button.secondary{background:rgba(255,255,255,.12)}
     <strong>Instructor Product Notice:</strong> Scenarios and options are original and designed for skill-building. This activity is not a replica of any live certification exam question.
   </div>
 
+  <section class="howto" aria-labelledby="howtoTitle">
+    <h2 id="howtoTitle">How to use this activity</h2>
+    <ol>
+      <li>Choose a scenario from the <strong>Scenario</strong> list and read what the user reports.</li>
+      <li>Pick one <strong>Most Likely Cause</strong> and one <strong>Best Next Step</strong>.</li>
+      <li>Press <strong>Submit</strong>. <strong>Correct</strong> means both picks are right; <strong>Needs Review</strong> means at least one is wrong. Change your picks and submit again as often as you like.</li>
+      <li><strong>Reset</strong> clears your picks and the result, so you can start the scenario over.</li>
+    </ol>
+    <p><strong>Mode:</strong> the switch starts in <strong>Training</strong>, which shows an explanation with each result. Press it (or Tab to it and press Space) for <strong>Exam</strong>, to practice as on test day: the explanations are hidden and you see only the result. Changing the mode or the scenario clears your picks.</p>
+  </section>
+
   <div class="controls">
     <span class="badge">Scenario</span>
     <select id="scenarioSelect" aria-label="Scenario selector">
@@ -223,7 +250,7 @@ button.secondary{background:rgba(255,255,255,.12)}
     </select>
 
     <span class="badge">Mode</span>
-    <div id="examToggle" class="toggle" role="switch" aria-checked="false" tabindex="0"><span></span></div>
+    <div id="examToggle" class="toggle" role="switch" aria-checked="false" aria-label="Exam mode" tabindex="0"><span></span></div>
     <span id="modeLabel" class="badge">TRAINING</span>
     <span class="pill training-only">Feedback On</span>
     <span class="pill training-only">Explanations On</span>

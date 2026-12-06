@@ -8,18 +8,18 @@
 <style>
 body {
   font-family: 'Segoe UI', sans-serif;
-  background: #2f6fdb; /* main sim background: blue */
-  padding: 20px;
+  background: #1a4a9e; /* main sim background: blue (deepened: light lettering on it over 7:1) */
+  padding: 12px 20px;
   text-align: center;
   color: #10233f;
 }
 
-h2 { color: #ffffff; margin-bottom: 6px; }
+h2 { color: #ffffff; margin: 8px 0 6px; }
 .instructions { margin-bottom: 12px; color: #eaf1ff; }
 
 .disclaimer {
   max-width: 640px;
-  margin: 0 auto 20px;
+  margin: 0 auto 12px;
   padding: 10px 14px;
   background: rgba(255,255,255,0.92);
   border: 1px solid #b8c4d6;
@@ -50,7 +50,7 @@ h2 { color: #ffffff; margin-bottom: 6px; }
 #scenario-info {
   color: #eaf1ff;
   font-size: 13px;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 #scenario-info b { color: #ffffff; }
 
@@ -83,8 +83,8 @@ h2 { color: #ffffff; margin-bottom: 6px; }
 /* DRIVES = RED (both healthy and failed; failure is shown via badge/border, not hue) */
 .drive {
   width: 160px;
-  background: linear-gradient(to bottom, #e35a5a, #c73737);
-  border: 2px solid #7a1f1f;
+  background: linear-gradient(to bottom, #9b2222, #7f1515); /* red, deepened: white lettering over 7:1 */
+  border: 2px solid #5c0f0f;
   border-radius: 4px;
   padding: 6px;
   font-size: 12px;
@@ -111,7 +111,7 @@ h2 { color: #ffffff; margin-bottom: 6px; }
   left: 6px;
   background: #7a1f1f;
   color: #ffe27a;
-  font-size: 9px;
+  font-size: 11px;
   padding: 1px 5px;
   border-radius: 3px;
   letter-spacing: .03em;
@@ -133,11 +133,16 @@ h2 { color: #ffffff; margin-bottom: 6px; }
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
   color: white;
   font-size: 18px;
   cursor: pointer;
   touch-action: manipulation;
 }
+.remove-btn:focus-visible { outline: 3px solid #ffe27a; outline-offset: -3px; }
 
 #server-container {
   background: #111417; /* server drive-bay unit (outer case): black */
@@ -152,8 +157,8 @@ h2 { color: #ffffff; margin-bottom: 6px; }
 .bay {
   width: 170px;
   height: 60px;
-  border: 3px dashed #1f7a35;
-  background: #2fae4e; /* individual bay slots: green */
+  border: 3px dashed #66bb6a;
+  background: #1b5e20; /* individual bay slots: green (deepened: its lettering over 7:1) */
   border-radius: 6px;
   display: flex;
   align-items: center;
@@ -174,15 +179,16 @@ h2 { color: #ffffff; margin-bottom: 6px; }
 button {
   padding: 8px 16px;
   margin: 5px;
-  background-color: #1a73e8;
-  border: none;
+  background-color: #0b2a5c; /* navy, set apart from the blue page by its light edge; white lettering over 7:1 */
+  border: 2px solid #eaf1ff;
   border-radius: 5px;
   color: white;
   cursor: pointer;
   font-size: 14px;
 }
-button.secondary { background-color: #5b6675; }
-button.danger { background-color: #a83a3a; }
+button.secondary { background-color: #3b4451; }
+button.danger { background-color: #8b1a1a; }
+button:focus-visible { outline: 3px solid #ffe27a; outline-offset: 2px; }
 
 #feedback {
   font-weight: bold;
@@ -202,9 +208,9 @@ button.danger { background-color: #a83a3a; }
 #report.visible { display: block; }
 #report ul { margin: 0; padding-left: 18px; font-size: 13px; }
 #report li { margin-bottom: 4px; }
-#report li.ok { color: #1e7a44; }
-#report li.bad { color: #a83a3a; }
-#report li.pending { color: #946200; }
+#report li.ok { color: #145a32; }
+#report li.bad { color: #8b1a1a; }
+#report li.pending { color: #6b4700; }
 
 #dialog, #overlay {
   display: none;
@@ -424,8 +430,11 @@ function render(scenario) {
 
     if (b.failed) {
       drive.classList.add("failed-drive");
-      const removeBtn = document.createElement("div");
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
       removeBtn.className = "remove-btn";
+      removeBtn.setAttribute("aria-label", "Remove drive " + b.index);
+      removeBtn.title = "Remove drive " + b.index;
       removeBtn.innerText = "✖";
       removeBtn.onclick = (e) => {
         e.stopPropagation();

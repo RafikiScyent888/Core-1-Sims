@@ -47,6 +47,54 @@
       text-align: center;
       margin-bottom: 20px;
     }
+    /* the instructions beside the picture where there's room, so the labels, the boxes and the buttons stay on screen together; above it on a narrow screen */
+    #layout {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    #activity {
+      flex: 0 0 804px;
+    }
+    #activity #diagram {
+      margin-top: 0;
+    }
+    #instructions {
+      flex: 0 1 300px;
+      margin: 0;
+      padding: 15px 20px;
+      background: #ffffff;
+      color: #1b2a3a;
+      border: 1px solid #b8c2cc;
+      border-radius: 5px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    #instructions h3 {
+      margin: 12px 0 6px;
+      font-size: 18px;
+    }
+    #instructions p {
+      margin: 0;
+    }
+    #instructions ol {
+      margin: 0;
+      padding-left: 24px;
+    }
+    #instructions li {
+      margin-bottom: 4px;
+    }
+    #instructions .note {
+      margin-top: 8px;
+    }
+    @media (max-width: 1180px) {
+      #instructions {
+        flex-basis: 100%;
+        max-width: 804px;
+      }
+    }
     #result {
       margin-top: 20px;
       font-size: 16px;
@@ -70,8 +118,22 @@
 <script>SimHub.bar("Printer Component Drag-and-Drop", "../index.html");</script>
 </head>
 <body>
-  <h7>This is a LASER printer. Drag and drop the correct componets where they belong in the image. Use reset if you need to try again.  
   <h2>Label the Printer Components</h2>
+  <div id="layout">
+  <section id="instructions" aria-labelledby="howTitle">
+    <p class="task"><strong>Your task:</strong> this is a <strong>laser</strong> printer. The four dashed boxes on the picture each point at one of its parts. Put the right part's name in each box.</p>
+    <h3 id="howTitle">How to do it</h3>
+    <ol>
+      <li>Look at where each dashed box sits on the picture: one above the printer, one on its front, one beside Tray 2 and one beside Tray 3.</li>
+      <li>With the mouse, press and hold one of the green labels above the picture, drag it onto a dashed box and let go. The label moves into the box.</li>
+      <li>Changed your mind? Drag a different label onto the same box: the label that was there goes back to the row.</li>
+      <li>There are five labels and four boxes, so one label is left over at the end.</li>
+      <li>When all four boxes have a label, press <strong>Submit</strong>. Each box turns green if it's right or red if it's wrong, and the list under the picture says Correct or Incorrect for each label.</li>
+      <li>Press <strong>Reset</strong> to put every label back and try again, as many times as you like.</li>
+    </ol>
+    <p class="note">Dragging needs a mouse or a trackpad: it doesn't work on most phones and tablets.</p>
+  </section>
+  <div id="activity">
   <div id="labels">
     <div class="draggable" draggable="true" id="Toner">Toner</div>
     <div class="draggable" draggable="true" id="Fuser">Fuser</div>
@@ -92,6 +154,8 @@
     <button onclick="resetActivity()">Reset</button>
   </div>
   <div id="result"></div>
+  </div>
+  </div>
 
   <script>
     const draggables = document.querySelectorAll('.draggable');

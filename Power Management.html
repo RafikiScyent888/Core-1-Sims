@@ -6,26 +6,54 @@
   <title>Power Source Drag & Drop</title>
   <style>
     body { font-family: Arial, sans-serif; background-color: #f8f4e4; }
-    h2 { text-align: center; font-weight: bold; color: #333; margin-top: 20px; }
-    .container { display: flex; justify-content: center; gap: 20px; margin-top: 20px; }
-    .column { width: 220px; padding: 10px; background-color: #d7c3a3; border-radius: 10px; }
+    h2 { text-align: center; font-weight: bold; color: #333; margin: 12px 0 8px; }
+    .container { display: flex; justify-content: center; gap: 14px; margin-top: 0; }
+    .column { width: 200px; padding: 10px; background-color: #d7c3a3; border-radius: 10px; }
     .column h3 { text-align: center; font-size: 18px; color: #333; margin-bottom: 15px; }
     .column select { width: 100%; padding: 5px; margin-bottom: 10px; font-size: 14px; }
     .item { padding: 10px; margin: 5px 0; background-color: #fff; border: 1px solid #ccc; border-radius: 5px; cursor: grab; text-align: center; }
-    .dropzone { border: 1px dashed #aaa; padding: 10px; margin: 10px 0; min-height: 40px; background-color: #fff; display: flex; align-items: center; justify-content: center; }
-    .incorrect { color: red; }
+    .dropzone { border: 1px dashed #aaa; padding: 6px; margin: 6px 0; min-height: 40px; background-color: #fff; display: flex; align-items: center; justify-content: center; }
+    .dropzone .item { flex: 1; margin: 0; }
     #results { margin-top: 20px; font-weight: bold; text-align: center; color: #333; }
-    button { padding: 10px 20px; background-color: #2f8f4d; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px; }
-    button:hover { background-color: #256b3a; }
+    button { padding: 10px 20px; background-color: #1b5e20; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 16px; } /* deep green, white lettering over 7:1 */
+    button:hover { background-color: #124116; }
+    button:focus-visible { outline: 3px solid #1b2a3a; outline-offset: 3px; }
+    /* the instructions beside the columns where there's room; above them on a narrow screen */
+    #layout { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 16px; margin-top: 10px; }
+    #instructions { flex: 0 1 300px; box-sizing: border-box; background: #fff; color: #1b2a3a; border: 1px solid #b8a888; border-radius: 8px; padding: 12px 16px; font-size: 15px; line-height: 1.45; }
+    #instructions h3 { margin: 8px 0 4px; font-size: 17px; text-align: left; }
+    #instructions p { margin: 0; }
+    #instructions ol { margin: 0; padding-left: 20px; }
+    #instructions li { margin-bottom: 4px; }
+    #instructions .note { margin-top: 6px; }
+    @media (max-width: 1250px) { #instructions { flex-basis: 100%; max-width: 922px; } }
+    /* after Submit each device and drop-down is marked three ways: its tint, a solid edge with an inset rule, and a tick or cross with the word */
+    .item.right, select.right { background-color: #e8f3e8; border: 2px solid #1b5e20; box-shadow: inset 0 0 0 2px #1b5e20; }
+    .item.wrong, select.wrong { background-color: #fbeaea; border: 2px solid #8b0000; box-shadow: inset 0 0 0 2px #8b0000; }
+    .mark { display: block; width: fit-content; margin: 4px auto 0; padding: 1px 6px; background: #fff; border: 2px solid; border-radius: 4px; font-size: 13px; font-weight: bold; }
+    .column > .mark { margin: -4px 0 8px; }
+    .mark.ok { color: #1b5e20; border-color: #1b5e20; }
+    .mark.no { color: #8b0000; border-color: #8b0000; }
   </style>
 <script src="sim-common.js"></script>
 <script>SimHub.bar("Power Source Drag & Drop", "index.html");</script>
 </head>
 <body>
   <h2>Drag & Drop Power Source Exercise</h2>
-<div style="text-align:center; margin-top: 10px;">
-  <h3>Select the correct power source from the drop downs, then drag and drop the devices to the correct power source!</h3>
-</div>
+  <div id="layout">
+  <section id="instructions" aria-labelledby="howTitle">
+    <p><strong>Your task:</strong> plug each device into the right power source. The surge protector and the UPS (battery backup) have to be plugged into something too.</p>
+    <h3 id="howTitle">How to do it</h3>
+    <ol>
+      <li>Use the drop-down at the top of the Surge Protector and UPS columns to choose what each one plugs into.</li>
+      <li>With the mouse, drag each device into a box under its power source. There are more boxes than you need.</li>
+      <li>To move a device, drag it to another box or back to the list. Dropping it on a box that's in use sends that box's device back to the list.</li>
+      <li>Press <strong>Submit</strong>: you get a score, and each device and drop-down is marked with a tick and Correct (green) or a cross and Incorrect (red). Moving one clears its mark.</li>
+      <li>Press <strong>Reset</strong> to put everything back, as often as you like.</li>
+    </ol>
+    <p class="note">Dragging needs a mouse or a trackpad, not a phone or tablet.</p>
+  </section>
+  <div id="activity">
   <div class="container">
     <div class="column">
       <h3>Wall Outlet</h3>
@@ -68,7 +96,7 @@
     </div>
     <div class="column">
       <h3>Drag & Drop Devices</h3>
-      <div id="choices">
+      <div id="choices" ondrop="drop(event)" ondragover="allowDrop(event)">
         <div class="item" draggable="true" ondragstart="drag(event)" id="Cable Modem">Cable Modem</div>
         <div class="item" draggable="true" ondragstart="drag(event)" id="Computer">Computer</div>
         <div class="item" draggable="true" ondragstart="drag(event)" id="Monitor">Monitor</div>
@@ -81,11 +109,13 @@
       </div>
     </div>
   </div>
-  <div style="text-align:center; margin-top:20px;">
+  <div style="text-align:center; margin-top:4px;">
     <button onclick="submitAnswers()">Submit</button>
     <button onclick="resetGame()">Reset</button>
   </div>
-  <div id="results"></div>
+  <div id="results" role="status"></div>
+  </div>
+  </div>
 
   <script>
     function allowDrop(ev) {
@@ -96,14 +126,40 @@
       ev.dataTransfer.setData("text", ev.target.id);
     }
 
+    /* a device goes into the box it's dropped on (never inside another device), or back to the list; a box holds one device, so the one
+       already there goes back to the list; moving a device clears its mark */
     function drop(ev) {
       ev.preventDefault();
-      const data = ev.dataTransfer.getData("text");
-      const element = document.getElementById(data);
-      if (!ev.target.contains(element)) {
-        ev.target.appendChild(element);
-        element.classList.remove("incorrect");
+      const element = document.getElementById(ev.dataTransfer.getData("text"));
+      if (!element || !element.classList.contains("item")) return;
+      const zone = ev.target.closest(".dropzone, #choices");
+      if (!zone || element.parentElement === zone) return;
+      clearMark(element);
+      if (zone.classList.contains("dropzone")) {
+        const there = zone.querySelector(".item");
+        if (there) { clearMark(there); document.getElementById("choices").appendChild(there); }
       }
+      zone.appendChild(element);
+    }
+
+    function clearMark(el) {
+      el.classList.remove("right", "wrong");
+      if (el.tagName === "SELECT") { const m = document.querySelector('.mark[data-for="' + el.id + '"]'); if (m) m.remove(); }
+      else el.querySelectorAll(".mark").forEach(m => m.remove());
+    }
+
+    function mark(el, ok) {
+      clearMark(el);
+      el.classList.add(ok ? "right" : "wrong");
+      const m = document.createElement("span");
+      m.className = "mark " + (ok ? "ok" : "no");
+      m.textContent = ok ? "\u2713 Correct" : "\u2717 Incorrect";
+      if (el.tagName === "SELECT") { m.dataset.for = el.id; el.insertAdjacentElement("afterend", m); }
+      else el.appendChild(m);
+    }
+
+    function clearAllMarks() {
+      document.querySelectorAll(".item, select").forEach(clearMark);
     }
 
     function submitAnswers() {
@@ -116,20 +172,13 @@
       let score = 0;
       let total = 11;
 
+      clearAllMarks();
       // Check dropdowns
-      if (surgeSource === "Wall Outlet") {
-        score++;
-        document.getElementById("surgeSource").classList.remove("incorrect");
-      } else {
-        document.getElementById("surgeSource").classList.add("incorrect");
-      }
+      if (surgeSource === "Wall Outlet") score++;
+      mark(document.getElementById("surgeSource"), surgeSource === "Wall Outlet");
 
-      if (upsSource === "Surge Protector") {
-        score++;
-        document.getElementById("upsSource").classList.remove("incorrect");
-      } else {
-        document.getElementById("upsSource").classList.add("incorrect");
-      }
+      if (upsSource === "Surge Protector") score++;
+      mark(document.getElementById("upsSource"), upsSource === "Surge Protector");
 
       // Evaluate Wall Outlet
       let wallItems = [];
@@ -139,12 +188,8 @@
       }
 
       wallItems.forEach(el => {
-        if (correctWallDevices.includes(el.id)) {
-          el.classList.remove("incorrect");
-          score++;
-        } else {
-          el.classList.add("incorrect");
-        }
+        if (correctWallDevices.includes(el.id)) score++;
+        mark(el, correctWallDevices.includes(el.id));
       });
 
       // Evaluate Surge Protector
@@ -155,12 +200,8 @@
       }
 
       surgeItems.forEach(el => {
-        if (correctSurgeDevices.includes(el.id)) {
-          el.classList.remove("incorrect");
-          score++;
-        } else {
-          el.classList.add("incorrect");
-        }
+        if (correctSurgeDevices.includes(el.id)) score++;
+        mark(el, correctSurgeDevices.includes(el.id));
       });
 
       // Evaluate UPS
@@ -171,12 +212,8 @@
       }
 
       upsItems.forEach(el => {
-        if (correctUPSDevices.includes(el.id)) {
-          el.classList.remove("incorrect");
-          score++;
-        } else {
-          el.classList.add("incorrect");
-        }
+        if (correctUPSDevices.includes(el.id)) score++;
+        mark(el, correctUPSDevices.includes(el.id));
       });
 
       document.getElementById("results").innerText = `Score: ${score}/${total}`;
@@ -231,7 +268,11 @@
       });
       document.getElementById("surgeSource").selectedIndex = 0;
       document.getElementById("upsSource").selectedIndex = 0;
+      clearAllMarks();
     }
+
+    /* a drop-down changed after Submit: its mark goes until the next Submit */
+    ["surgeSource", "upsSource"].forEach(id => document.getElementById(id).addEventListener("change", e => clearMark(e.target)));
 
     // Shuffle devices and dropdown options on page load
     window.onload = function() {

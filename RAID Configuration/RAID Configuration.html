@@ -12,7 +12,7 @@
       text-align: center;
     }
     h2 { color: #2a4d69; }
-    .instructions { color: #555; margin-bottom: 20px; }
+    .instructions { color: #444; margin-bottom: 20px; }
     #layout-container {
       display: flex;
       justify-content: center;
@@ -30,7 +30,7 @@
     .drive {
       width: 160px;
       height: 50px;
-      background: linear-gradient(to bottom, #d8dadc 0%, #a9abad 100%);
+      background: linear-gradient(to bottom, #e4e6e8 0%, #b8babc 100%); /* dark lettering over 7:1 at both ends */
       border: 2px solid #888;
       border-radius: 4px;
       display: flex;
@@ -41,7 +41,7 @@
       box-shadow: 0 0 4px rgba(0,0,0,0.3);
       font-size: 12px;
       font-weight: bold;
-      color: #222;
+      color: #111;
       cursor: grab;
       position: relative;
     }
@@ -59,8 +59,7 @@
   width: 170px;
   height: 50px;
   border: 2px dashed rgba(0, 0, 0, 0.3);
-  background-color: #ccc;
-  opacity: 0.6;
+  background-color: rgba(204, 204, 204, 0.6); /* the empty bay faded, not the drive in it (opacity faded the drives' lettering) */
   border-radius: 6px;
 }
     .controls {
@@ -71,14 +70,15 @@
     }
     button {
       padding: 8px 16px;
-      background-color: #1a73e8;
+      background-color: #0b4a9e; /* deep blue, white lettering over 7:1 */
       border: none;
       border-radius: 5px;
       color: white;
       font-size: 14px;
       cursor: pointer;
     }
-    button:hover { background-color: #145cb3; }
+    button:hover { background-color: #083a7c; }
+    button:focus-visible { outline: 3px solid #1b2a3a; outline-offset: 2px; }
     #scoreboard, #customer-desc {
       font-weight: bold;
       margin-top: 10px;
@@ -90,7 +90,7 @@
 </head>
 <body>
   <h2>RAID Configuration Challenge</h2>
-  <div class="instructions">Drag SSDs into the bays to satisfy the customer's performance, redundancy, and storage needs.</div>
+  <div class="instructions">Drag SSDs into the bays to satisfy the customer's performance, redundancy, and storage needs. Click a drive in a bay to take it back out.<br>Reset takes every drive out for this customer; New Customer gives you a different one.</div>
 
   <div id="customer-desc"></div>
 
@@ -113,6 +113,7 @@
 
   <div class="controls">
     <button onclick="resetAll()">New Customer</button>
+    <button onclick="resetCurrent()">Reset</button>
     <button onclick="submitConfiguration()">Submit Configuration</button>
   </div>
 
@@ -187,13 +188,21 @@
 ];
 
     let currentCustomer;
+    let currentSet = [];   /* this customer's drives, kept so Reset can put the same ones back */
 
     function resetAll() {
       currentCustomer = CUSTOMERS[Math.floor(Math.random() * CUSTOMERS.length)];
       document.getElementById("customer-desc").textContent = `Customer Requirement: ${currentCustomer.desc}`;
       document.getElementById("scoreboard").textContent = "";
-      generateValidDrives();
       clearBays();
+      generateValidDrives();
+    }
+
+    /* the same customer and drives, every drive back in the list */
+    function resetCurrent() {
+      document.getElementById("scoreboard").textContent = "";
+      clearBays();
+      renderDrives();
     }
 
     function generateValidDrives() {
@@ -237,9 +246,14 @@
         });
       }
 
-      validSet = validSet.sort(() => Math.random() - 0.5);
+      currentSet = validSet.sort(() => Math.random() - 0.5);
+      renderDrives();
+    }
 
-      validSet.forEach((d, idx) => {
+    function renderDrives() {
+      const wrapper = document.getElementById("drive-wrapper");
+      wrapper.innerHTML = "";
+      currentSet.forEach((d, idx) => {
         const div = document.createElement("div");
         div.className = "drive";
         div.id = d.id;
@@ -253,15 +267,19 @@
     }
 
     function clearBays() {
+      for (let i = 1; i <= 10; i++) document.getElementById(`bay${i}`).innerHTML = "";
+    }
+
+    /* each bay's handlers, attached once (they were added again on every New Customer) */
+    function wireBays() {
       for (let i = 1; i <= 10; i++) {
         const bay = document.getElementById(`bay${i}`);
-        bay.innerHTML = "";
         bay.addEventListener("dragover", e => e.preventDefault());
         bay.addEventListener("drop", e => {
           e.preventDefault();
           const id = e.dataTransfer.getData("text/plain");
           const drive = document.getElementById(id);
-          if (!bay.hasChildNodes()) {
+          if (drive && !bay.hasChildNodes()) {
             drive.style.position = "static";
             bay.appendChild(drive);
           }
@@ -300,7 +318,7 @@
       document.getElementById("scoreboard").textContent = `Correct! ${usable}TB usable with ${drives.length} drives.`;
     }
 
-    window.onload = resetAll;
+    window.onload = function () { wireBays(); resetAll(); };
   </script>
 </body>
 </html>

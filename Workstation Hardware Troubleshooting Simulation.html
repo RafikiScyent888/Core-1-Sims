@@ -78,8 +78,22 @@ h1 {
   font-weight:bold;
 }
 
-.correct { color:#1a7f37; }
-.incorrect { color:#c62828; }
+.correct { color:#1b5e20; }   /* 7.9:1 on white */
+.incorrect { color:#8b0000; } /* over 7:1 on white */
+
+.actions { margin: 0 0 18px; }
+.reset-btn {
+  font: inherit;
+  font-weight: bold;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 2px solid #0b2a5c;
+  background: #0b2a5c;
+  color: #ffffff;
+  cursor: pointer;
+}
+.reset-btn:hover { background: #0a2350; }
+.reset-btn:focus-visible { outline: 3px solid #5b2a86; outline-offset: 2px; }
 
 .explanation {
   margin-top:6px;
@@ -108,7 +122,9 @@ h1 {
 <h1>Workstation Hardware Troubleshooting</h1>
 <p class="sub">
 Review each issue and identify the most likely component involved based on the observed symptoms.
+Each pick is checked as soon as you make it, and you can change it. <strong>Reset all answers</strong> clears every issue so you can start again.
 </p>
+<p class="actions"><button type="button" class="reset-btn" id="resetAll">Reset all answers</button></p>
 
 <div class="issue-grid">
 
@@ -278,13 +294,20 @@ document.querySelectorAll("input[type=radio]").forEach(radio => {
     const data = answers[issue];
 
     if (radio.value === data.correct) {
-      result.innerHTML = `<span class="correct">Correct</span>
+      result.innerHTML = `<span class="correct">\u2713 Correct</span>
         <div class="explanation">${data.explanation}</div>`;
     } else {
-      result.innerHTML = `<span class="incorrect">Incorrect</span>
+      result.innerHTML = `<span class="incorrect">\u2717 Incorrect</span>
         <div class="explanation">${data.explanation}</div>`;
     }
   });
+});
+
+/* Reset all answers: every choice and every result cleared, back to the top. */
+document.getElementById("resetAll").addEventListener("click", () => {
+  document.querySelectorAll("input[type=radio]").forEach(r => { r.checked = false; });
+  document.querySelectorAll(".result").forEach(r => { r.innerHTML = ""; });
+  window.scrollTo(0, 0);
 });
 </script>
 

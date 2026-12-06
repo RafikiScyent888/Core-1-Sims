@@ -90,6 +90,7 @@
       overflow-y: auto;
       transition: left 0.3s ease;
       z-index: 1000;
+      padding-top: calc(var(--simhub-h, 0px) + 74px); /* the panel's words start below the Instructions button, which stays on top of it */
     }
     #slideout.show {
       left: 0;
@@ -99,13 +100,14 @@
       top: 20px;
       left: 10px;
       z-index: 1100;
-      background: #2980b9;
+      background: #1a5276; /* deep blue, white lettering over 7:1 */
       color: white;
       border: none;
       padding: 10px 14px;
       border-radius: 4px;
       cursor: pointer;
     }
+    #slideToggle:focus-visible { outline: 3px solid #f1c40f; outline-offset: 2px; }
     .center-btns {
       text-align: center;
       margin: 20px 0;
@@ -139,7 +141,7 @@
 <script>SimHub.bar("PC Builder", "../index.html");</script>
 </head>
 <body>
-  <button id="slideToggle">Instructions</button>
+  <button id="slideToggle" aria-expanded="false" aria-controls="slideout">Instructions</button>
 
   <div id="slideout">
     <h2>Instructions</h2>
@@ -163,7 +165,7 @@
 
   <div class="header">
     <h2>PC Builder Challenge</h2>
-    <p>Use the drop-down menus to select the appropriate component for each category, based on the above requirements.<br>If at any time you would like to bring back the initial state of the simulation, please click the Reset All button.</p>
+    <p>Press <strong>Instructions</strong> (top left) to read what the customer wants from each computer. Then, on the Gaming PC and Family PC tabs, choose a component from every drop-down.<br>Press <strong>Submit</strong> to see your score and why each choice is right or wrong. To start again at any time, press <strong>Reset All</strong>.</p>
   </div>
 
   <div class="tabs">
@@ -194,16 +196,16 @@
     <button onclick="resetAll()">Reset All</button>
   </div>
 
-  <dialog id="resultDialog">
-    <h3>Results</h3>
+  <dialog id="resultDialog" aria-labelledby="resultsTitle">
+    <h3 id="resultsTitle" tabindex="-1">Results</h3>
     <div id="results"></div>
     <button onclick="document.getElementById('resultDialog').close()">Close</button>
   </dialog>
 
   <script>
     const options = {
-      microprocessor: ["Intel Core I3", "Intel Core I7", "Intel Xeon", "ARM Cortex"],
-      video: ["Discreate GPU", "On board video"],
+      microprocessor: ["Intel Core i3", "Intel Core i7", "Intel Xeon", "ARM Cortex"],
+      video: ["Discrete GPU", "On board video"],
       ram: ["16GB DDR5 ECC", "4GB DDR5 ECC", "8GB DDR5", "8GB SODIMM", "16GB DDR5"],
       sound: ["On board sound", "7.1 surround card"],
       peripheral: ["Headset", "External microphone", "Web Cam"],
@@ -213,11 +215,11 @@
     const correctAnswers = {
       gaming: {
         microprocessor: {
-          value: "Intel Core I7",
+          value: "Intel Core i7",
           reason: "A high-performance CPU is essential for gaming to ensure fast processing and multitasking."
         },
         video: {
-          value: "Discreate GPU",
+          value: "Discrete GPU",
           reason: "Discrete GPUs offer superior graphics rendering needed for modern AAA games."
         },
         ram: {
@@ -239,7 +241,7 @@
       },
       family: {
         microprocessor: {
-          value: "Intel Core I3",
+          value: "Intel Core i3",
           reason: "A cost-effective CPU like the i3 is sufficient for light tasks like browsing or word processing."
         },
         video: {
@@ -334,13 +336,16 @@
 
           if (correct) score++;
           feedback.push(
-            `<strong>${system.toUpperCase()}</strong> - ${category}: ${selected} — ${correct ? "✔️ Correct" : `❌ Incorrect (Correct: ${value})`}<br><em>${reason}</em><br>`
+            `<strong>${system.toUpperCase()}</strong> - ${category}: ${selected || "(none chosen)"} — ${correct ? "✔️ Correct" : `❌ Incorrect (Correct: ${value})`}<br><em>${reason}</em><br>`
           );
         }
       }
 
       document.getElementById("results").innerHTML = feedback.join("<hr>") + `<p><strong>Score: ${score} / 12</strong></p>`;
-      document.getElementById("resultDialog").showModal();
+      const d = document.getElementById("resultDialog");
+      d.showModal();
+      document.getElementById("resultsTitle").focus();   /* open at the top: the browser would focus Close, at the bottom, and scroll the heading and first result out of sight */
+      d.scrollTop = 0;
     }
 
     function resetAll() {
@@ -348,7 +353,9 @@
     }
 
     document.getElementById("slideToggle").onclick = () => {
-      document.getElementById("slideout").classList.toggle("show");
+      const open = document.getElementById("slideout").classList.toggle("show"), t = document.getElementById("slideToggle");
+      t.textContent = open ? "Close instructions" : "Instructions";
+      t.setAttribute("aria-expanded", open ? "true" : "false");
     };
 
     window.onload = populateDropdowns;

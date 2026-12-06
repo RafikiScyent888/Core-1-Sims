@@ -233,6 +233,43 @@
     .dialog-box h3 {
       margin-top: 0;
     }
+
+    #resultContent {
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .dialog-actions button {
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .dialog-actions .btn-close {
+      background: #ffffff;
+      color: #1b2a3a;
+      border: 2px solid #1b2a3a;
+    }
+
+    .dialog-actions .btn-reset {
+      background: #0b3a82;
+      color: #ffffff;
+      border: 2px solid #0b3a82;
+    }
+
+    .dialog-actions button:focus-visible {
+      outline: 3px solid #0b3a82;
+      outline-offset: 3px;
+    }
   </style>
 <script src="../sim-common.js"></script>
 <script>SimHub.bar("WAP Installation Simulation", "../index.html");</script>
@@ -327,9 +364,13 @@
 </div>
 
 <div class="dialog-overlay" id="dialogOverlay">
-  <div class="dialog-box" id="dialogBox">
-    <h3>Results</h3>
+  <div class="dialog-box" id="dialogBox" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
+    <h3 id="resultsTitle">Results</h3>
     <div id="resultContent"></div>
+    <div class="dialog-actions">
+      <button type="button" class="btn-close" onclick="closeResults()">Close</button>
+      <button type="button" class="btn-reset" onclick="resetAll()">Reset All</button>
+    </div>
   </div>
 </div>
 
@@ -365,7 +406,17 @@
     const scoreMessage = `<p><strong>Score:</strong> ${correct} / ${total}</p>`;
     document.getElementById('resultContent').innerHTML = scoreMessage + feedback;
     document.getElementById('dialogOverlay').style.display = 'flex';
+    document.querySelector('#dialogBox .btn-close').focus();
   }
+
+  /* Close keeps what has been placed, to fix the wrong ones; Reset All clears both parts */
+  function closeResults() {
+    document.getElementById('dialogOverlay').style.display = 'none';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.getElementById('dialogOverlay').style.display === 'flex') closeResults();
+  });
 
   function drawLines() {
     const svg = document.getElementById('linkLines');

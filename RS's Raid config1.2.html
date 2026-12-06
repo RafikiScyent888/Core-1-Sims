@@ -8,7 +8,7 @@
 <style>
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #2f6fdb; /* main sim background: blue */
+  background: #1a4a9e; /* main sim background: blue (deepened: light lettering on it over 7:1) */
   margin: 0;
   padding: 20px;
   text-align: center;
@@ -75,7 +75,7 @@ h2 { color: #ffffff; margin-bottom: 6px; }
   padding: 4px 8px;
   white-space: nowrap;
 }
-#raid-reference th { color: #5b6675; font-weight: 700; }
+#raid-reference th { color: #3b4451; font-weight: 700; }
 #raid-reference tr.active { background: #dde8f3; font-weight: 700; color: #10233f; }
 
 #customer-desc {
@@ -85,7 +85,7 @@ h2 { color: #ffffff; margin-bottom: 6px; }
   color: #ffffff;
   font-size: 13px;
 }
-#customer-desc b { color: #ffe27a; }
+#customer-desc b { color: #fff0b3; } /* pale yellow: over 7:1 on the blue */
 
 #layout-container {
   display: flex;
@@ -119,8 +119,8 @@ h2 { color: #ffffff; margin-bottom: 6px; }
   width: 170px;
   max-width: 100%;
   min-height: 55px;
-  background: linear-gradient(to bottom, #e35a5a, #c73737); /* drives: red */
-  border: 2px solid #7a1f1f;
+  background: linear-gradient(to bottom, #9b2222, #7f1515); /* drives: red (deepened: white lettering over 7:1) */
+  border: 2px solid #5c0f0f;
   border-radius: 6px;
   display: flex;
   flex-direction: column;
@@ -154,16 +154,16 @@ h2 { color: #ffffff; margin-bottom: 6px; }
 
 .bay-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* the columns stay inside the case: a placed drive no longer widens them off the page */
   gap: 10px;
 }
 
 .bay {
-  height: 50px;
+  height: auto;
   width: 100%;
-  min-height: 40px;
-  border: 2px dashed #1f7a35;
-  background-color: #2fae4e; /* individual bay slots: green */
+  min-height: 50px;
+  border: 2px dashed #66bb6a;
+  background-color: #1b5e20; /* individual bay slots: green (deepened: its lettering over 7:1) */
   border-radius: 6px;
   display: flex;
   justify-content: center;
@@ -171,6 +171,14 @@ h2 { color: #ffffff; margin-bottom: 6px; }
   color: #eafff0;
   font-size: 12px;
   box-sizing: border-box;
+}
+
+/* a drive placed in a bay takes the bay's width, and the bay grows to hold it */
+.bay .drive {
+  width: 100%;
+  min-height: 0;
+  padding: 4px 6px;
+  font-size: 11px;
 }
 
 .controls {
@@ -184,18 +192,19 @@ h2 { color: #ffffff; margin-bottom: 6px; }
 button {
   padding: 8px 16px;
   min-height: 40px;
-  background-color: #1a73e8;
-  border: none;
+  background-color: #0b2a5c; /* navy, set apart from the blue page by its light edge; white lettering over 7:1 */
+  border: 2px solid #eaf1ff;
   border-radius: 5px;
   color: white;
   font-size: 14px;
   cursor: pointer;
   box-sizing: border-box;
 }
-button.secondary { background-color: #5b6675; }
+button.secondary { background-color: #3b4451; }
 
-button:hover { background-color: #145cb3; }
-button.secondary:hover { background-color: #48515e; }
+button:hover { background-color: #0a2350; }
+button.secondary:hover { background-color: #2c333d; }
+button:focus-visible { outline: 3px solid #ffe27a; outline-offset: 2px; }
 
 #scoreboard {
   font-weight: bold;
@@ -216,8 +225,8 @@ button.secondary:hover { background-color: #48515e; }
 #report.visible { display: block; }
 #report ul { margin: 0; padding-left: 18px; font-size: 13px; }
 #report li { margin-bottom: 4px; }
-#report li.ok { color: #1e7a44; }
-#report li.bad { color: #a83a3a; }
+#report li.ok { color: #145a32; }
+#report li.bad { color: #8b1a1a; }
 
 @media (max-width: 600px) {
   body {
@@ -238,13 +247,13 @@ button.secondary:hover { background-color: #48515e; }
   }
 
   .bay-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 420px) {
   .bay-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 </style>

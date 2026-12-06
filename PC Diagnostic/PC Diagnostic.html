@@ -45,7 +45,7 @@
     }
 
     .clickable-button {
-      background: #3498db;
+      background: #1a5276; /* deep blue, white lettering over 7:1 (was #3498db, 3.15:1) */
       color: white;
       border: none;
       padding: 10px 15px;
@@ -64,7 +64,12 @@
     }
 
     .clickable-button:hover {
-      background: #2980b9;
+      background: #154360;
+    }
+
+    .clickable-button:focus-visible {
+      outline: 3px solid #f1c40f;
+      outline-offset: 2px;
     }
 
     .image-wrapper {

@@ -113,6 +113,38 @@
       border-color: red;
       background-color: rgba(255, 0, 0, 0.2);
     }
+    /* after Submit each filled box is marked three ways: the tint, a solid edge with an inset rule, and a tick or cross with the word */
+    .dropzone.correct {
+      border: 2px solid #1b5e20;
+      box-shadow: inset 0 0 0 2px #1b5e20;
+    }
+    .dropzone.incorrect {
+      border: 2px solid #8b0000;
+      box-shadow: inset 0 0 0 2px #8b0000;
+    }
+    .mark {
+      position: absolute;
+      left: calc(100% + 8px);
+      top: 50%;
+      transform: translateY(-50%);
+      white-space: nowrap;
+      padding: 2px 8px;
+      border: 2px solid;
+      border-radius: 4px;
+      background: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1.4;
+      pointer-events: none;
+    }
+    .mark.ok {
+      color: #1b5e20;
+      border-color: #1b5e20;
+    }
+    .mark.no {
+      color: #8b0000;
+      border-color: #8b0000;
+    }
   </style>
 <script src="../sim-common.js"></script>
 <script>SimHub.bar("Printer Component Drag-and-Drop", "../index.html");</script>
@@ -128,7 +160,7 @@
       <li>With the mouse, press and hold one of the green labels above the picture, drag it onto a dashed box and let go. The label moves into the box.</li>
       <li>Changed your mind? Drag a different label onto the same box: the label that was there goes back to the row.</li>
       <li>There are five labels and four boxes, so one label is left over at the end.</li>
-      <li>When all four boxes have a label, press <strong>Submit</strong>. Each box turns green if it's right or red if it's wrong, and the list under the picture says Correct or Incorrect for each label.</li>
+      <li>When all four boxes have a label, press <strong>Submit</strong>. Each filled box is marked with a tick and Correct (green) or a cross and Incorrect (red), and the list under the picture says the same for each label. Moving a label afterwards clears that box's mark until you submit again.</li>
       <li>Press <strong>Reset</strong> to put every label back and try again, as many times as you like.</li>
     </ol>
     <p class="note">Dragging needs a mouse or a trackpad: it doesn't work on most phones and tablets.</p>
@@ -176,6 +208,10 @@
         e.preventDefault();
         const data = e.dataTransfer.getData('text/plain');
         const element = document.getElementById(data);
+        if (!element || !element.classList.contains('draggable')) return;
+        /* a mark belongs to what was submitted: moving a label clears the marks of the box it left and the box it lands in */
+        if (element.parentElement && element.parentElement.classList.contains('dropzone')) clearMark(element.parentElement);
+        clearMark(zone);
 
       
         if (zone.children.length > 0) {
@@ -187,6 +223,18 @@
       });
     });
 
+    function clearMark(zone) {
+      zone.classList.remove("correct", "incorrect");
+      zone.querySelectorAll('.mark').forEach(m => m.remove());
+    }
+
+    function addMark(zone, right) {
+      const m = document.createElement('span');
+      m.className = 'mark ' + (right ? 'ok' : 'no');
+      m.textContent = right ? '\u2713 Correct' : '\u2717 Incorrect';
+      zone.appendChild(m);
+    }
+
     function checkAnswers() {
       const correctAnswers = {
         "zone1": "Toner",
@@ -197,16 +245,18 @@
 
       let resultText = "<strong>Results:</strong><br><ul>";
       dropzones.forEach(zone => {
-        zone.classList.remove("correct", "incorrect");
+        clearMark(zone);
 
         const droppedItem = zone.firstChild ? zone.firstChild.id : "";
         const correctItem = correctAnswers[zone.id];
 
         if (droppedItem === correctItem) {
           zone.classList.add("correct");
+          addMark(zone, true);
           resultText += `<li><strong>${droppedItem}:</strong> ✅ Correct</li>`;
         } else if (droppedItem) {
           zone.classList.add("incorrect");
+          addMark(zone, false);
           resultText += `<li><strong>${droppedItem}:</strong> ❌ Incorrect</li>`;
         }
       });

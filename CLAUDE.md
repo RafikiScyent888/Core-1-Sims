@@ -55,6 +55,11 @@ and Security+ Sims (see CySA-Sims' CLAUDE.md for how each works and was calibrat
 - `covers.mjs` (13 December 2026) also finds anything under the page's own layers pinned at the top (a sticky header, a fixed button)
   as the page opens: a line, canvas, picture or control overlapping one by 3px or more, tested at the middle of the overlap. Calibrated
   on the planner's header (8 findings before the fix, 0 after); every CySA+ and Security+ Sims page passes it.
+- `overlap.mjs` (13 December 2026, from the Core 2 Sims pass): no words hidden by the page's own layout as it opens, desk and phone,
+  the whole page a window at a time: a line drawn over by another part of the page in the normal flow, or running past the edge of a
+  box that hides its overflow and doesn't scroll (scrolled-out lines and ellipses don't count; it hit-tests what is painted, so an
+  overlay label that lets clicks through is not "hidden"). Calibrated on Core 2's live Email Analysis and Malware pages and two plants
+  (see Core-2-Sims' CLAUDE.md). Every page here passes it.
 - `toggles.mjs`: PC Builder's and PC Diagnostic's side panels open from a real click on their buttons, desk and phone, Easier reading
   off and on, and the button sits clear of Easier reading. Calibrated: the old Easier reading script (8 failures) and the 250px
   Scenario button (2).

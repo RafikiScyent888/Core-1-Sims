@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="cwp-easier-reading.js"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Core 1 Sims</title>
@@ -181,6 +182,22 @@
     }
   }
 </style>
+<style id="aaa-contrast">
+/* AAA contrast and layout (13 December 2026): every text run 7:1 on painted pixels (4.5:1 for large text). */
+/* the six tiles keep their six colours, deeper, with white lettering over 7:1 (the yellow tile light, with dark lettering) */
+:root{--text-muted:#c4ccd8}
+.tile-grid .tile:nth-child(6n+1){background:#8e1414;border-color:#6d0f0f}
+.tile-grid .tile:nth-child(6n+2){background:#14532d;border-color:#0f4221}
+.tile-grid .tile:nth-child(6n+3){background:#0d47a1;border-color:#0a3a85}
+.tile-grid .tile:nth-child(6n+4){background:#fbc54a;border-color:#d99a1c}
+.tile-grid .tile:nth-child(6n+5){background:#7c2d12;border-color:#5c1408}
+.tile-grid .tile:nth-child(6n+6){background:#4a148c;border-color:#36106a}
+.tile{color:#fff}
+.tile .tile-desc{color:#fff}
+.tile-grid .tile:nth-child(6n+4),.tile-grid .tile:nth-child(6n+4) .tile-desc{color:#2a1600}
+/* hover lifts the tile without lightening it (lighter tiles dropped the white lettering under 7:1) */
+.tile:hover,.tile:focus-visible{filter:none;outline:3px solid #fde047;outline-offset:2px}
+</style>
 </head>
 <body>
 <header>
@@ -302,8 +319,7 @@
 </main>
 
 <footer>
-  <p>Core 1 Sims — IT support training simulations.</p>
-  <p class="disclaimer">Disclaimer: These simulations are educational tools only and are not affiliated with, endorsed by, or a replica of any certification exam or vendor product.</p>
+  <p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p>
 </footer>
 </body>
 </html>

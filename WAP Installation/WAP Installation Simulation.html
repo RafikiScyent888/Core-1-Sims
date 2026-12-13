@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="../cwp-easier-reading.js"></script>
   <meta charset="UTF-8" />
   <title>WAP Installation Simulation</title>
   <style>
@@ -277,6 +278,17 @@
   </style>
 <script src="../sim-common.js"></script>
 <script>SimHub.bar("WAP Installation Simulation", "../index.html");</script>
+<style id="aaa-contrast">
+/* AAA contrast and layout (13 December 2026): every text run 7:1 on painted pixels (4.5:1 for large text). */
+/* phone and narrow tablet: the instructions above the work area, the page scrolls, and the wide wiring area scrolls sideways in its own space */
+@media (max-width:900px){.container{flex-direction:column;height:auto}.sidebar{width:auto}.main{min-width:0;overflow-x:auto}.tab-content{overflow:visible}}
+</style>
+<style id="cwp-footer-style">
+/* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
+#cwp-footer{box-sizing:border-box;display:block;width:100%;flex:0 0 auto;grid-column:1/-1;align-self:stretch;margin:24px 0 0;padding:14px 16px;background:#0b1f3a;border-top:3px solid #5b4bb7;color:#f1f5f9;font:14px/1.55 Arial,"Segoe UI",sans-serif;text-align:center;letter-spacing:normal;word-spacing:normal;position:relative;z-index:1}
+#cwp-footer p{margin:0 auto;max-width:760px;padding:0;color:#f1f5f9;font:inherit;text-align:center}
+.main-content > #cwp-footer{margin:0}
+</style>
 </head>
 <body>
 <header class="title-header">WAP Installation Simulation</header>
@@ -298,12 +310,12 @@
     <div id="part1" class="tab-content active">
 <h3>Connectors & Tools</h3>
       <div class="image-grid">
-        <div class="image-box"><img src="LC.png" draggable="true"><label>LC</label></div>
-        <div class="image-box"><img src="RJ11.png" draggable="true"><label>RJ11</label></div>
-        <div class="image-box"><img src="RJ45.png" draggable="true"><label>RJ45</label></div>
-        <div class="image-box"><img src="Crimper.png" draggable="true"><label>Crimper</label></div>
-        <div class="image-box"><img src="Opticalcrimper.png" draggable="true"><label>Opticalcrimper</label></div>
-        <div class="image-box"><img src="Punchdown.png" draggable="true"><label>Punchdown</label></div>
+        <div class="image-box"><img src="LC.png" alt="LC connector" draggable="true"><label>LC</label></div>
+        <div class="image-box"><img src="RJ11.png" alt="RJ11 connector" draggable="true"><label>RJ11</label></div>
+        <div class="image-box"><img src="RJ45.png" alt="RJ45 connector" draggable="true"><label>RJ45</label></div>
+        <div class="image-box"><img src="Crimper.png" alt="Crimper" draggable="true"><label>Crimper</label></div>
+        <div class="image-box"><img src="Opticalcrimper.png" alt="Optical crimper" draggable="true"><label>Opticalcrimper</label></div>
+        <div class="image-box"><img src="Punchdown.png" alt="Punchdown tool" draggable="true"><label>Punchdown</label></div>
       </div>
 
       <div class="drag-area">
@@ -329,10 +341,10 @@
     <div id="part2" class="tab-content">
 <h3>Connectors</h3>
       <div class="image-grid">
-        <div class="image-box"><img src="LC.png" draggable="true"><label>LC</label></div>
-        <div class="image-box"><img src="RJ11.png" draggable="true"><label>RJ11</label></div>
-        <div class="image-box"><img src="RJ45.png" draggable="true"><label>RJ45</label></div>
-        <div class="image-box"><img src="wires.png" draggable="true"><label>Wires</label></div>
+        <div class="image-box"><img src="LC.png" alt="LC connector" draggable="true"><label>LC</label></div>
+        <div class="image-box"><img src="RJ11.png" alt="RJ11 connector" draggable="true"><label>RJ11</label></div>
+        <div class="image-box"><img src="RJ45.png" alt="RJ45 connector" draggable="true"><label>RJ45</label></div>
+        <div class="image-box"><img src="wires.png" alt="Wires" draggable="true"><label>Wires</label></div>
       </div>
 
       <div class="network-layout" id="networkLayout">
@@ -468,5 +480,6 @@
     });
   });
 </script>
+<footer id="cwp-footer"><p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p></footer>
 </body>
 </html>

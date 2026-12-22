@@ -65,3 +65,12 @@ and Security+ Sims (see CySA-Sims' CLAUDE.md for how each works and was calibrat
   Scenario button (2).
 - `twcheck.mjs` on the Wi-Fi planner: every class has a rule, no page errors, no failed loads, nothing fetched from outside the site.
   Calibrated: Tailwind pointed back at a CDN fails all three.
+
+## README corrected (22 December 2026)
+
+The owner: "Do the small fixes". The README marked four live sims "not yet uploaded" (MFD Printer, Mobile Device, Workstation
+Build, Workstation Hardware): the markers are gone. It also left out the Wi-Fi Coverage Planner (added, in the tile's words), said
+every sim was one self-contained file with touch drag and drop on any phone (now: nothing loads from outside the repo; the drag and
+drop sims need a phone browser that supports touch dragging), and its structure list now names `sim-common.js`,
+`cwp-easier-reading.js`, `vendor/`, `tools/` and `verify/`. Checked: every file the table names exists, and every sim the dashboard
+links is in the table.
